@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 class="hero">Momos Menu</h1>
+
+<div class="card-container">
+
+    <!-- Steamed Momos -->
+    <div class="card">
+        <img src="{{ url_for('static', filename='images/momo_steamed.png') }}" alt="Steamed Momos">
+        <h3>Steamed Momos</h3>
+        <p>Soft & juicy vegetarian momos.</p>
+        <p class="price">₹120</p>
+
+        <form action="/add_to_cart" method="POST">
+            <input type="hidden" name="item_name" value="Steamed Momos">
+            <input type="hidden" name="category" value="Momo">
+            <input type="hidden" name="item_price" value="120">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn2">Add to Cart</button>
+        </form>
+    </div>
+
+    <!-- Fried Momos -->
+    <div class="card">
+        <img src="{{ url_for('static', filename='images/momo_fried.png') }}" alt="Fried Momos">
+        <h3>Fried Momos</h3>
+        <p>Crispy, crunchy & spicy.</p>
+        <p class="price">₹150</p>
+
+        <form action="/add_to_cart" method="POST">
+            <input type="hidden" name="item_name" value="Fried Momos">
+            <input type="hidden" name="category" value="Momo">
+            <input type="hidden" name="item_price" value="150">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn2">Add to Cart</button>
+        </form>
+    </div>
+
+    <!-- Paneer Momos -->
+    <div class="card">
+        <img src="{{ url_for('static', filename='images/momo_paneer.png') }}" alt="Paneer Momos">
+        <h3>Paneer Momos</h3>
+        <p>Rich paneer filling with light spices.</p>
+        <p class="price">₹180</p>
+
+        <form action="/add_to_cart" method="POST">
+            <input type="hidden" name="item_name" value="Paneer Momos">
+            <input type="hidden" name="category" value="Momo">
+            <input type="hidden" name="item_price" value="180">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn2">Add to Cart</button>
+        </form>
+    </div>
+
+    <!-- Cheese Corn Momos -->
+    <div class="card">
+        <img src="{{ url_for('static', filename='images/momo_cheese_corn.png') }}" alt="Cheese Corn Momos">
+        <h3>Cheese Corn Momos</h3>
+        <p>Juicy cheese dumplings.</p>
+        <p class="price">₹200</p>
+
+        <form action="/add_to_cart" method="POST">
+            <input type="hidden" name="item_name" value="Cheese Corn Momos">
+            <input type="hidden" name="category" value="Momo">
+            <input type="hidden" name="item_price" value="200">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn2">Add to Cart</button>
+        </form>
+    </div>
+
+</div>
+
+{% endblock %}

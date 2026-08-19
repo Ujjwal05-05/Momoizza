@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block content %}
+
+
+
+<div class="cart-container">
+
+    {% if cart_items|length == 0 %}
+        <h2 class="hero">Your cart is empty!</h2>
+        <a href="/" class="btn2">Go Back to Home</a>
+    {% else %}
+
+        <table class="cart-table">
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Price (₹)</th>
+                    <th>Quantity</th>
+                    <th>Total (₹)</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in cart_items %}
+                <tr id="cart-item-{{ item.id }}">
+                    <td>{{ item.item_name }}</td>
+                    <td class="item-price">{{ item.item_price }}</td>
+                    <td>
+                        <input type="number" class="qty-input"
+                               value="{{ item.quantity }}"
+                               min="1"
+                               onchange="updateQuantity({{ item.id }}, this.value)">
+                    </td>
+                    <td class="row-total">{{ (item.item_price * item.quantity)|round(2) }}</td>
+                    <td>
+                        <button class="remove-btn" onclick="removeItem({{ item.id }})">
+                            Remove
+                        </button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <h2 class="grand-total">
+            Grand Total: ₹<span id="grand-total">{{ total_price|round(2) }}</span>
+        </h2>
+
+        <a href="/payment" class="btn2 checkout-btn">Proceed to Payment</a>
+
+    {% endif %}
+
+</div>
+
+<script>
+function updateQuantity(id, qty) {
+    fetch(`/update_quantity/${id}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: `quantity=${qty}`
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.success){
+            // Update the row total
+            const row = document.getElementById("cart-item-" + id);
+            const price = parseFloat(row.querySelector(".item-price").textContent);
+            row.querySelector(".row-total").textContent = (price * qty).toFixed(2);
+            updateGrandTotal();
+        }
+    });
+}
+
+function removeItem(id) {
+    fetch(`/remove_from_cart/${id}`, { method: "POST" })
+    .then(res => res.json())
+    .then(data => {
+        if(data.success){
+            document.getElementById("cart-item-" + id).remove();
+            updateGrandTotal();
+        }
+    });
+}
+
+function updateGrandTotal(){
+    let total = 0;
+    document.querySelectorAll(".row-total").forEach(r=>{
+        total += parseFloat(r.textContent);
+    });
+    document.getElementById("grand-total").textContent = total.toFixed(2);
+}
+</script>
+
+{% endblock %}

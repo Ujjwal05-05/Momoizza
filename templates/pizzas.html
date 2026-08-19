@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 class="hero">Pizza Menu</h1>
+
+<div class="card-container">
+
+    <!-- Margherita Pizza -->
+    <div class="card">
+        <img src="{{ url_for('static', filename='images/pizza_margherita.png') }}" alt="Margherita Pizza">
+        <h3>Margherita Pizza</h3>
+        <p>Classic cheese & tomato pizza.</p>
+        <p class="price">₹250</p>
+
+        <form action="/add_to_cart" method="POST">
+            <input type="hidden" name="item_name" value="Margherita Pizza">
+            <input type="hidden" name="category" value="Pizza">
+            <input type="hidden" name="item_price" value="250">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn2">Add to Cart</button>
+        </form>
+    </div>
+
+    <!-- Paneer Pizza -->
+    <div class="card">
+        <img src="{{ url_for('static', filename='images/pizza_paneer.png') }}" alt="Paneer Pizza">
+        <h3>Paneer Pizza</h3>
+        <p>Loaded with fresh veggies.</p>
+        <p class="price">₹320</p>
+
+        <form action="/add_to_cart" method="POST">
+            <input type="hidden" name="item_name" value="Paneer Pizza">
+            <input type="hidden" name="category" value="Pizza">
+            <input type="hidden" name="item_price" value="320">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn2">Add to Cart</button>
+        </form>
+    </div>
+
+    <!-- Momo Pizza -->
+    <div class="card">
+        <img src="{{ url_for('static', filename='images/pizza_momo.png') }}" alt="Momo Pizza">
+        <h3>Momo Pizza</h3>
+        <p>Delicious Indian-style momo toppings.</p>
+        <p class="price">₹300</p>
+
+        <form action="/add_to_cart" method="POST">
+            <input type="hidden" name="item_name" value="Momo Pizza">
+            <input type="hidden" name="category" value="Pizza">
+            <input type="hidden" name="item_price" value="300">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn2">Add to Cart</button>
+        </form>
+    </div>
+
+    <!-- Veggies Pizza -->
+    <div class="card">
+        <img src="{{ url_for('static', filename='images/pizza_veggie.png') }}" alt="Veggies Pizza">
+        <h3>Veggies Pizza</h3>
+        <p>Loaded with fresh veggies.</p>
+        <p class="price">₹350</p>
+
+        <form action="/add_to_cart" method="POST">
+            <input type="hidden" name="item_name" value="Veggies Pizza">
+            <input type="hidden" name="category" value="Pizza">
+            <input type="hidden" name="item_price" value="350">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn2">Add to Cart</button>
+        </form>
+    </div>
+
+</div>
+
+{% endblock %}

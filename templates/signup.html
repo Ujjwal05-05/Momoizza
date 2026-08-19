@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container my-5" style="max-width: 500px;">
+    <div class="card shadow p-4">
+        <h2 class="text-center mb-4 text-success">Create an Account</h2>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="/signup">
+            <div class="mb-3">
+                <label class="form-label">Full Name:</label>
+                <input type="text" name="name" required class="form-control" placeholder="Enter your full name">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Email:</label>
+                <input type="email" name="email" required class="form-control" placeholder="Enter your email">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Password:</label>
+                <input type="password" name="password" required class="form-control" placeholder="Create a password">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Confirm Password:</label>
+                <input type="password" name="confirm_password" required class="form-control" placeholder="Confirm your password">
+            </div>
+
+            <button type="submit" class="btn btn-success w-100 mt-2">Create Account</button>
+        </form>
+
+        <p class="text-center mt-3">
+            Already have an account?
+            <a href="/login" class="text-decoration-none">Login here</a>
+        </p>
+    </div>
+</div>
+
+{% endblock %}

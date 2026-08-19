@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Momoizza Store</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        /* Sticky navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        /* Active link highlight */
+        .nav-link.active {
+            font-weight: bold;
+            color: #ffc107 !important;
+            text-decoration: underline;
+        }
+
+        /* --------------------
+        GLOBAL STYLE
+        -------------------- */
+
+        body {
+            background: #f7f7f7;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* --------------------
+        HERO SECTION
+        -------------------- */
+
+        .hero {
+            padding: 60px 30px;
+            background: linear-gradient(to right, #fff, #fbe9c6);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .hero .btn {
+            background: #ff9800;
+            padding: 10px 20px;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-right: 10px;
+            font-size: 18px;
+        }
+
+        .hero .btn:hover {
+            background: #e68900;
+        }
+
+        /* --------------------
+        SECTION TITLE
+        -------------------- */
+
+        .section-title {
+            font-size: 32px;
+            font-weight: bold;
+            margin: 40px 20px 20px;
+        }
+
+        /* --------------------
+        CARD CONTAINER GRID
+        -------------------- */
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            padding: 20px;
+        }
+
+        /* --------------------
+        CARD DESIGN
+        -------------------- */
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .card h3 {
+            font-size: 22px;
+            margin: 12px 0 5px;
+        }
+
+        .card p {
+            font-size: 15px;
+            color: #444;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #000;
+            margin: 10px 0;
+        }
+
+        /* --------------------
+        ADD TO CART BUTTON
+        -------------------- */
+
+        .btn2 {
+            padding: 10px 15px;
+            background: #0d6efd;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+        }
+
+        .btn2:hover {
+            background: #0b5ed7;
+        }
+
+
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+        <div class="container">
+            <a class="navbar-brand text-warning fw-bold" href="/">MOMOIZZA 🍕🥟</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link {{ 'active' if request.path=='/' else '' }}" href="/">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link {{ 'active' if request.path=='/momos' else '' }}" href="/momos">Momos</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link {{ 'active' if request.path=='/pizzas' else '' }}" href="/pizzas">Pizzas</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link {{ 'active' if request.path=='/reviews' else '' }}" href="/reviews">Reviews</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link {{ 'active' if request.path=='/cart' else '' }}" href="/cart">
+                            Cart 🛒
+                        </a>
+                    </li>
+
+                    {% if session.get('user') %}
+                        <li class="nav-item">
+                            <a class="nav-link text-info">Hi, {{ session.get('user') }}</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-danger" href="/logout">Logout</a>
+                        </li>
+
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link {{ 'active' if request.path=='/login' else '' }}" href="/login">Login</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link {{ 'active' if request.path=='/signup' else '' }}" href="/signup">Signup</a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- Flash Messages Centered -->
+    <div class="container mt-3" style="max-width: 700px;">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} text-center fw-semibold">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <!-- Main Content -->
+    {% block content %}{% endblock %}
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="hero">
+    <h1>Welcome to Momoizza Store</h1>
+    <p>Delicious Momos & Pizza Delivered Fresh!</p>
+    <a href="/momos" class="btn">Order Momos</a>
+    <a href="/pizzas" class="btn">Order Pizza</a>
+</div>
+
+<h2 class="section-title">Popular Items</h2>
+
+<div class="card-container">
+
+    <!-- MOMO CARD -->
+    <div class="card">
+        <img src="{{ url_for('static', filename='images/momos.png') }}" alt="Momos">
+        <h3>Steamed Momos</h3>
+        <p>Soft & juicy momos served with spicy chutney.</p>
+        <p class="price">₹120</p>
+        <form action="/add_to_cart" method="POST">
+            <input type="hidden" name="item_name" value="Steamed Momos">
+            <input type="hidden" name="item_price" value="120">
+            <button type="submit" class="btn2">Add to Cart</button>
+        </form>
+    </div>
+
+    <!-- PIZZA CARD -->
+    <div class="card">
+        <img src="{{ url_for('static', filename='images/pizza.png') }}" alt="Pizza">
+        <h3>Cheese Pizza</h3>
+        <p>Hot, cheesy pizza with extra toppings.</p>
+        <p class="price">₹249</p>
+        <form action="/add_to_cart" method="POST">
+            <input type="hidden" name="item_name" value="Cheese Pizza">
+            <input type="hidden" name="item_price" value="249">
+            <button type="submit" class="btn2">Add to Cart</button>
+        </form>
+    </div>
+
+</div>
+
+{% endblock %}
